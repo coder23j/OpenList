@@ -34,12 +34,20 @@ func (d *Cnb) contentsPath(relPath string) string {
 }
 
 func (d *Cnb) rawURL(filePath string) string {
-	return fmt.Sprintf("%s/%s/-/git/raw/%s/%s",
-		d.Endpoint,
-		escapePath(d.Repo),
+	return fmt.Sprintf("%s/-/git/raw/%s/%s",
+		d.webURL(),
 		escapePath(d.Ref),
 		escapePath(strings.TrimPrefix(utils.FixAndCleanPath(filePath), "/")),
 	)
+}
+
+func (d *Cnb) webURL() string {
+	base := strings.TrimRight(strings.TrimSpace(d.GitURL), "/")
+	base = strings.TrimSuffix(base, ".git")
+	if base != "" {
+		return base
+	}
+	return "https://cnb.cool/" + strings.Trim(d.Repo, "/")
 }
 
 func (d *Cnb) getHead(ctx context.Context) (*Head, error) {

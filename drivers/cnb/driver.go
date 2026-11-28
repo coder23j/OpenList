@@ -123,7 +123,7 @@ func (d *Cnb) Link(ctx context.Context, file model.Obj, args model.LinkArgs) (*m
 	}
 	header := http.Header{}
 	header.Set("Accept", "*/*")
-	if d.Token != "" {
+	if d.DownloadWithToken && d.Token != "" {
 		header.Set("Authorization", "Bearer "+d.Token)
 	}
 	return &model.Link{

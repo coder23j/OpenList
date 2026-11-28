@@ -72,6 +72,23 @@ func TestStagePathRejectsEscapes(t *testing.T) {
 	}
 }
 
+func TestRawURLUsesPublicGitHost(t *testing.T) {
+	d := &Cnb{Addition: Addition{
+		Repo: "freefree.ilz/storage",
+		Ref:  "main",
+	}}
+	got := d.rawURL("/windows/7z2501-x64.exe")
+	want := "https://cnb.cool/freefree.ilz/storage/-/git/raw/main/windows/7z2501-x64.exe"
+	if got != want {
+		t.Fatalf("rawURL = %q, want %q", got, want)
+	}
+
+	d.GitURL = "https://cnb.cool/freefree.ilz/storage.git"
+	if got := d.rawURL("/windows/7z2501-x64.exe"); got != want {
+		t.Fatalf("rawURL with GitURL = %q, want %q", got, want)
+	}
+}
+
 func TestTemporaryCloneWriteOperations(t *testing.T) {
 	base := t.TempDir()
 	barePath := initBareRepository(t, base)
